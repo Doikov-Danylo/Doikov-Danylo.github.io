@@ -1,33 +1,1518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
+  <title>Danylo Doikov — Game Designer | UI/UX</title>
+  <meta name="description" content="Minimalistic portfolio of Danylo Doikov — Game Designer | UI/UX, systems designer, and 3D artist studying Digital Arts & Entertainment at Howest DAE." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030D0B',
+            surface: '#092328',
+            surfaceElevated: '#12544F',
+            borderSubtle: '#12544F',
+            emeraldPrimary: '#2A835F',
+            emeraldLight: '#8BBB92',
+            sage: '#8BBB92',
+            textPrimary: '#EBF4EE',
+            textSecondary: '#8BBB92',
+            textMuted: '#689A75',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1a1a1a; }
-    h1 { margin-bottom: 0.25rem; }
-    .subtitle { color: #555; margin-top: 0; }
-    .project { border-top: 1px solid #e5e5e5; padding: 1rem 0; }
-    a { color: #0969da; text-decoration: none; }
+    /* Base dark styling and scrollbar */
+    html,
+    body {
+      background-color: #030D0B !important;
+      color: #EBF4EE;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: rgba(42, 131, 95, 0.35);
+      color: #EBF4EE;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #030D0B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #12544F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2A835F;
+    }
+
+    /* Subtle ambient background grid */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(18, 84, 79, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 84, 79, 0.35) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Page transition animation */
+    .page-view {
+      animation: pageFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Project card subtle lift */
+    .portfolio-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-3px);
+      border-color: #2A835F;
+      background-color: #12544F;
+    }
+
+    /* Active nav indicator */
+    .nav-link-active {
+      color: #8BBB92 !important;
+      background-color: #092328;
+      border-color: #12544F;
+    }
+
+    /* Hide scrollbar for mobile horizontal nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body>
-  <h1>Your Name</h1>
-  <p class="subtitle">Role / Title • Location</p>
-  <p>Short bio highlighting what you build and the problems you solve.</p>
+<body style="background-color: #030D0B;" class="min-h-screen flex flex-col antialiased text-textPrimary">
 
-  <h2>Projects</h2>
-  <div class="project">
-    <h3><a href="https://github.com/doikov-danylo/project-one">Project One</a></h3>
-    <p>Brief description of the project, tech stack used, and the outcome.</p>
-  </div>
-  <div class="project">
-    <h3><a href="https://github.com/doikov-danylo/project-two">Project Two</a></h3>
-    <p>Brief description of the project, tech stack used, and the outcome.</p>
+  <!-- Top Sticky Navigation Bar -->
+  <header style="background-color: rgba(3, 13, 11, 0.92);" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Home Link -->
+      <a href="#home" data-route="home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-emeraldPrimary group-hover:scale-110 transition-transform"></span>
+        <span class="font-mono text-sm font-medium tracking-tight text-textPrimary group-hover:text-emeraldLight transition-colors">
+          danylo.doikov
+        </span>
+      </a>
+
+      <!-- Multi-Page Navigation Links -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <a href="#home" data-route="home" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          Home
+        </a>
+        <a href="#about" data-route="about" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          About Me
+        </a>
+        <a href="#projects" data-route="projects" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          Game Projects
+        </a>
+        <a href="#art" data-route="art" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          Art
+        </a>
+        <a href="#skills" data-route="skills" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          Skills
+        </a>
+        <a href="#contact" data-route="contact" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Outlet -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================
+         PAGE 1: HOME (EVERYTHING OVERVIEW)
+         =================================================================== -->
+    <div id="page-home" style="background-color: #030D0B;" class="page-view">
+      <!-- Hero Section -->
+      <section style="background-color: #030D0B;" class="relative bg-grid-pattern border-b border-borderSubtle">
+        <div style="background: linear-gradient(to bottom, rgba(3, 13, 11, 0.35), rgba(3, 13, 11, 0.8), #030D0B);" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-6 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-24">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderSubtle mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldPrimary animate-pulse"></span>
+            <span class="font-mono text-xs text-sage">Howest DAE in Kortrijk, Belgium</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight text-textPrimary mb-3">
+            Danylo Doikov
+          </h1>
+
+          <p class="font-mono text-sm sm:text-base text-sage mb-6">
+            Game Designer | UI/UX
+          </p>
+
+          <p class="max-w-2xl text-sm sm:text-base text-textPrimary leading-relaxed mb-8">
+            Hi, I’m an ambitious game designer from Ukraine. For as long as I can remember, I’ve been surrounded by amazing games, so I decided to bring my own ideas to life. I’m not afraid of any obstacles that might get in the way of creating something that can give people an unforgettable experience.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#projects" data-route="projects" class="px-5 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-sm hover:bg-emeraldLight hover:text-obsidian transition-colors">
+              Explore Game Projects
+            </a>
+            <a href="#art" data-route="art" class="px-5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-textPrimary font-medium text-sm hover:bg-surfaceElevated transition-colors">
+              View Art Gallery
+            </a>
+            <a href="#contact" data-route="contact" class="px-5 py-2.5 rounded-xl bg-transparent border border-borderSubtle text-textSecondary hover:text-textPrimary font-medium text-sm hover:bg-surface transition-colors">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home: About Summary Strip -->
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16 border-b border-borderSubtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-1.5">01 / Profile</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Design philosophy and background</h2>
+          </div>
+          <a href="#about" data-route="about" class="font-mono text-xs text-emeraldLight hover:text-emeraldPrimary inline-flex items-center gap-1.5 transition-colors">
+            <span>Read Full Story</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-stretch">
+          <!-- Home Portrait Preview -->
+          <a href="#about" data-route="about" class="group rounded-2xl bg-surface border border-borderSubtle p-3 flex flex-col justify-between hover:border-emeraldPrimary/40 transition-colors">
+            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-borderSubtle">
+              <img
+                src="./photo_2026-12-09_04-56-24.jpg"
+                alt="Portrait of Danylo Doikov"
+                onerror="this.onerror=null; this.src='https://placehold.co/480x600/092328/8BBB92?text=Danylo+Doikov';"
+                class="portfolio-portrait w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div class="px-1.5 pt-3 pb-0.5 flex items-center justify-between font-mono text-[11px] text-sage">
+              <span>Danylo Doikov</span>
+              <span class="text-emeraldLight">About &rarr;</span>
+            </div>
+          </a>
+
+          <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-sage block mb-2">Education</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Howest DAE</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Digital Arts &amp; Entertainment in Kortrijk, Belgium — combining hands-on game production with iterative systems and UX design.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-sage block mb-2">Core Focus</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Systems &amp; Player Clarity</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Designing diegetic interfaces, responsive control schemes, and readable feedback loops that eliminate friction during high-tension gameplay.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-sage block mb-2">Execution</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Prototype to Polish</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Bridging C# gameplay scripting in Unity 6, UI Toolkit architecture, and custom 3D prop/environment art in Blender and Substance Painter.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home: Featured Game Projects -->
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16 border-b border-borderSubtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-1.5">02 / Selected Work</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Game projects</h2>
+          </div>
+          <a href="#projects" data-route="projects" class="font-mono text-xs text-emeraldLight hover:text-emeraldPrimary inline-flex items-center gap-1.5 transition-colors">
+            <span>View All Projects</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div id="home-projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS with top 3 featured projects -->
+        </div>
+      </section>
+
+      <!-- Home: Featured Art -->
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16 border-b border-borderSubtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-1.5">03 / Visual Studies</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">3D art &amp; UI visual direction</h2>
+          </div>
+          <a href="#art" data-route="art" class="font-mono text-xs text-emeraldLight hover:text-emeraldPrimary inline-flex items-center gap-1.5 transition-colors">
+            <span>Open Full Gallery</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div id="home-art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS with top 3 art pieces -->
+        </div>
+      </section>
+
+      <!-- Home: Skills Overview -->
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16 border-b border-borderSubtle">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-1.5">04 / Toolkit</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Core competencies</h2>
+          </div>
+          <a href="#skills" data-route="skills" class="font-mono text-xs text-emeraldLight hover:text-emeraldPrimary inline-flex items-center gap-1.5 transition-colors">
+            <span>Detailed Skill Breakdown</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
+            <h3 class="font-mono text-xs text-emeraldLight mb-2">Game Design</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Core gameplay loops, progression pacing, greyboxing, and structured playtest iteration.</p>
+          </div>
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
+            <h3 class="font-mono text-xs text-emeraldLight mb-2">UI / UX Design</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Diegetic interfaces, Figma wireframes, HUD readability, and interactive micro-feedback.</p>
+          </div>
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
+            <h3 class="font-mono text-xs text-emeraldLight mb-2">Engine &amp; Code</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Unity 6, C# systems scripting, Unity UI Toolkit, and state machine architecture.</p>
+          </div>
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
+            <h3 class="font-mono text-xs text-emeraldLight mb-2">3D Art &amp; Texturing</h3>
+            <p class="text-sm text-textSecondary leading-relaxed">Blender hard-surface modeling, Substance Painter PBR texturing, and modular environment kits.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home: Contact Callout -->
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 py-16">
+        <div class="rounded-2xl bg-surface border border-borderSubtle p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-2">05 / Connect</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary mb-2">Open for internships &amp; game collaborations</h2>
+            <p class="text-sm text-textSecondary max-w-xl">
+              Looking for a Game Designer or UI/UX Designer for your studio team or prototype? Reach out directly.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="#contact" data-route="contact" class="px-5 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-sm hover:bg-emeraldLight hover:text-obsidian transition-colors">
+              Contact Me
+            </a>
+            <button type="button" data-copy-email class="px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary text-sm font-mono transition-colors">
+              Copy Email
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 2: ABOUT ME
+         =================================================================== -->
+    <div id="page-about" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+        <!-- Page Header -->
+        <div class="border-b border-borderSubtle pb-8 mb-12">
+          <span class="font-mono text-xs text-emeraldLight block mb-2">About Me</span>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+            Designing intuitive mechanics &amp; tactile interfaces
+          </h1>
+          <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
+            Game Designer | UI/UX currently based in Kortrijk, Belgium.
+          </p>
+        </div>
+
+        <!-- Two-Column Bio & Facts -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+          <div class="lg:col-span-2 space-y-5 text-sm sm:text-base text-textSecondary leading-relaxed">
+            <p class="text-textPrimary font-medium">
+              Hi, I’m Danylo Doikov — a Game Designer and UI/UX specialist studying Digital Arts &amp; Entertainment (DAE) at Howest University of Applied Sciences.
+            </p>
+            <p>
+              My work sits at the intersection of gameplay systems, interface clarity, and environmental storytelling. Whether I am greyboxing a tense horror level, structuring a tactical deckbuilder’s turn economy, or building a clean diegetic HUD in Unity UI Toolkit, I focus on making every player decision feel legible, weighty, and rewarding.
+            </p>
+            <p>
+              Because great UI/UX in games cannot be separated from visual craft, I also create my own 3D assets, low-poly character rigs, and PBR materials in Blender and Substance Painter. Understanding the full pipeline—from initial paper prototype to final shader and menu transition—allows me to collaborate smoothly with programmers, artists, and audio designers.
+            </p>
+            <p>
+              Outside of university team productions, I build rapid solo prototypes on Itch.io to test unconventional controls, procedural encounters, and atmospheric UI layouts.
+            </p>
+          </div>
+
+          <!-- Quick Facts Sidebar Card -->
+          <aside class="space-y-6 h-fit">
+            <!-- Portrait Card -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-3 group">
+              <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-borderSubtle">
+                <img
+                  src="./photo_2026-12-09_04-56-24.jpg"
+                  alt="Portrait of Danylo Doikov"
+                  onerror="this.onerror=null; this.src='https://placehold.co/480x600/092328/8BBB92?text=Danylo+Doikov';"
+                  class="portfolio-portrait w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div class="px-2 pt-3 pb-1 flex items-center justify-between font-mono text-[11px] text-sage">
+                <span>Danylo Doikov</span>
+                <label for="portraitUploadInput" class="text-emeraldLight hover:text-emeraldPrimary cursor-pointer transition-colors" title="Preview local photo file in browser">
+                  Load Photo
+                </label>
+                <input id="portraitUploadInput" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+
+            <!-- Facts Card -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-5">
+              <h2 class="font-mono text-xs text-emeraldLight border-b border-borderSubtle pb-3">
+                Quick Profile
+              </h2>
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Role</span>
+                <span class="text-sm font-medium text-textPrimary">Game Designer | UI/UX</span>
+              </div>
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Education</span>
+                <span class="text-sm font-medium text-textPrimary">Howest DAE (Digital Arts &amp; Entertainment)</span>
+              </div>
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Location</span>
+                <span class="text-sm font-medium text-textPrimary">Kortrijk, Belgium</span>
+              </div>
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Primary Engines &amp; Tools</span>
+                <span class="text-sm font-medium text-textPrimary">Unity 6, C#, Figma, Blender, Substance Painter</span>
+              </div>
+              <div class="pt-2">
+                <a href="#contact" data-route="contact" class="block w-full text-center px-4 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-xs hover:bg-emeraldLight hover:text-obsidian transition-colors">
+                  Reach Out
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 3 Design Principles -->
+        <div class="border-t border-borderSubtle pt-14">
+          <span class="font-mono text-xs text-emeraldLight block mb-1.5">Core principles</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary mb-8">How I approach design</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-emeraldLight block mb-2">01</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Clarity Over Clutter</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Every HUD element, icon, and spatial cue should earn its place on screen. If the world itself can communicate state, the interface stays out of the way.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-emeraldLight block mb-2">02</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Playtest Early, Iterate Fast</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Paper rulesets and greybox builds reveal pacing flaws long before final art arrives. Observing real players informs every tuning pass.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-emeraldLight block mb-2">03</span>
+              <h3 class="text-base font-semibold text-textPrimary mb-2">Tactile Feedback Loops</h3>
+              <p class="text-sm text-textSecondary leading-relaxed">
+                Input responsiveness, anticipation frames, sound cues, and crisp UI transitions work together to make simple mechanics feel deeply satisfying.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 3: GAME PROJECTS
+         =================================================================== -->
+    <div id="page-projects" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+        <!-- Page Header -->
+        <div class="border-b border-borderSubtle pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-2">Game Projects</span>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+              Interactive systems &amp; playable prototypes
+            </h1>
+            <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
+              Selected game design, UI/UX architecture, and level prototyping work built in Unity 6 and C#. Click any card to inspect design goals and mechanics.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter game projects">
+            <button type="button" data-project-filter="all" class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-emeraldPrimary/15 text-emeraldLight border border-emeraldPrimary/40 transition-colors">
+              All (4)
+            </button>
+            <button type="button" data-project-filter="systems" class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-surface text-textSecondary border border-borderSubtle hover:text-textPrimary transition-colors">
+              Systems &amp; Mechanics
+            </button>
+            <button type="button" data-project-filter="uiux" class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-surface text-textSecondary border border-borderSubtle hover:text-textPrimary transition-colors">
+              UI/UX Focus
+            </button>
+            <button type="button" data-project-filter="prototype" class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-surface text-textSecondary border border-borderSubtle hover:text-textPrimary transition-colors">
+              Game Jam &amp; Prototypes
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Projects Grid -->
+        <div id="full-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 3B: DEDICATED INDIVIDUAL PROJECT / ART CASE STUDY PAGE
+         =================================================================== -->
+    <div id="page-detail" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-12 pb-20">
+        <!-- Breadcrumb & Back Link -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-6 mb-10">
+          <div class="flex items-center gap-2 font-mono text-xs text-textSecondary">
+            <a href="#home" data-route="home" class="hover:text-emeraldLight transition-colors">Home</a>
+            <span class="text-textMuted">/</span>
+            <a id="detailBackCrumb" href="#projects" data-route="projects" class="hover:text-emeraldLight transition-colors">Game Projects</a>
+            <span class="text-textMuted">/</span>
+            <span id="detailCurrentCrumb" class="text-emeraldLight">Project</span>
+          </div>
+
+          <a id="detailBackBtn" href="#projects" data-route="projects" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-surface border border-borderSubtle text-xs font-mono text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated transition-colors">
+            <span>&larr;</span>
+            <span id="detailBackText">Back to Game Projects</span>
+          </a>
+        </div>
+
+        <!-- Project Header -->
+        <div class="mb-8">
+          <span id="detailCategory" class="font-mono text-xs text-emeraldLight block mb-2">Category</span>
+          <h1 id="detailTitle" class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+            Project Title
+          </h1>
+          <p id="detailSummary" class="text-sm sm:text-base text-textSecondary max-w-3xl leading-relaxed">
+            Project summary goes here.
+          </p>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="rounded-2xl bg-surface border border-borderSubtle overflow-hidden mb-10">
+          <div id="detailVisual" class="w-full h-64 sm:h-80 md:h-96 bg-obsidian flex items-center justify-center overflow-hidden">
+            <!-- Injected SVG preview -->
+          </div>
+          <div class="px-6 py-3.5 bg-obsidian/70 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-sage">
+            <span id="detailSpecLabel">Role &amp; Technical Stack</span>
+            <span id="detailStatusLabel" class="text-emeraldLight">Playable / Documented</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Deep Dive -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+          <!-- Left 2 Columns: Design Overview & Breakdown -->
+          <div class="lg:col-span-2 space-y-8">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-4">
+              <span class="font-mono text-xs text-emeraldLight block">01 / Overview</span>
+              <h2 class="text-lg font-semibold text-textPrimary">Design goals &amp; player experience</h2>
+              <p id="detailOverviewText" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+                Detailed design narrative goes here.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-4">
+              <span class="font-mono text-xs text-emeraldLight block">02 / Execution</span>
+              <h2 class="text-lg font-semibold text-textPrimary">Key mechanics &amp; design decisions</h2>
+              <div id="detailHighlights" class="space-y-3 pt-1">
+                <!-- Highlights injected via JS -->
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-4">
+              <span class="font-mono text-xs text-emeraldLight block">03 / Iteration</span>
+              <h2 class="text-lg font-semibold text-textPrimary">Takeaways &amp; refinement</h2>
+              <p id="detailTakeawaysText" class="text-sm sm:text-base text-textSecondary leading-relaxed">
+                Iteration notes go here.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Metadata & External Link -->
+          <aside class="space-y-6 h-fit">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-5">
+              <h3 class="font-mono text-xs text-emeraldLight border-b border-borderSubtle pb-3">
+                Project Details
+              </h3>
+
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Role / Focus</span>
+                <span id="detailRole" class="text-sm font-medium text-textPrimary">Game Designer</span>
+              </div>
+
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-1">Discipline</span>
+                <span id="detailDiscipline" class="text-sm font-medium text-textPrimary">Systems &amp; UI/UX</span>
+              </div>
+
+              <div>
+                <span class="block font-mono text-xs text-textMuted mb-2">Tools &amp; Tags</span>
+                <div id="detailTags" class="flex flex-wrap gap-1.5">
+                  <!-- Tags injected via JS -->
+                </div>
+              </div>
+
+              <div class="pt-2 space-y-2.5">
+                <a id="detailExternalLink" href="https://moarneal.itch.io/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-xs hover:bg-emeraldLight hover:text-obsidian transition-colors">
+                  <span id="detailExternalLinkText">Play on Itch.io</span>
+                  <span>&nearr;</span>
+                </a>
+                <a href="#contact" data-route="contact" class="block w-full text-center px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary font-mono text-xs transition-colors">
+                  Discuss This Project
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Previous / Next Project Switcher -->
+        <div class="border-t border-borderSubtle pt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <a id="detailPrevLink" href="#projects" class="flex-1 rounded-2xl bg-surface border border-borderSubtle p-5 hover:border-emeraldPrimary/40 transition-colors group">
+            <span class="font-mono text-xs text-textMuted block mb-1">&larr; Previous</span>
+            <span id="detailPrevTitle" class="text-sm font-semibold text-textPrimary group-hover:text-emeraldLight transition-colors">Previous Project</span>
+          </a>
+
+          <a id="detailNextLink" href="#projects" class="flex-1 rounded-2xl bg-surface border border-borderSubtle p-5 text-left sm:text-right hover:border-emeraldPrimary/40 transition-colors group">
+            <span class="font-mono text-xs text-textMuted block mb-1">Next &rarr;</span>
+            <span id="detailNextTitle" class="text-sm font-semibold text-textPrimary group-hover:text-emeraldLight transition-colors">Next Project</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 4: ART
+         =================================================================== -->
+    <div id="page-art" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+        <!-- Page Header -->
+        <div class="border-b border-borderSubtle pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs text-emeraldLight block mb-2">Art &amp; Visual Direction</span>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+              3D environments, low-poly characters &amp; UI art
+            </h1>
+            <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
+              Personal and academic visual works created in Blender, Substance Painter, and Figma. Click any artwork card to inspect wireframe and lighting notes.
+            </p>
+          </div>
+          <a href="https://sketchfab.com/danylo.doikov" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-borderSubtle text-textPrimary hover:bg-surfaceElevated text-xs font-mono shrink-0 transition-colors">
+            <span>View 3D Models on Sketchfab</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+
+        <!-- Full Art Grid -->
+        <div id="full-art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 5: SKILLS
+         =================================================================== -->
+    <div id="page-skills" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+        <!-- Page Header -->
+        <div class="border-b border-borderSubtle pb-8 mb-12">
+          <span class="font-mono text-xs text-emeraldLight block mb-2">Skills &amp; Tools</span>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+            Multidisciplinary game development toolkit
+          </h1>
+          <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
+            Structured across game design, UI/UX engineering, gameplay programming, and real-time 3D asset production.
+          </p>
+        </div>
+
+        <!-- 4 Skill Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <!-- Pillar 1: Game Design -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emeraldLight">01 / Discipline</span>
+              <span class="font-mono text-xs text-sage">Core Specialty</span>
+            </div>
+            <h2 class="text-lg font-semibold text-textPrimary mb-3">Game &amp; Systems Design</h2>
+            <p class="text-sm text-textSecondary mb-5 leading-relaxed">
+              Designing cohesive mechanics, balancing risk-reward economies, and structuring readable level progression.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Systems &amp; Economy Balancing</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Level Greyboxing</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Combat &amp; Feel Tuning</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Game Design Documents (GDD)</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Structured Playtesting</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: UI/UX Design -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emeraldLight">02 / Discipline</span>
+              <span class="font-mono text-xs text-sage">Core Specialty</span>
+            </div>
+            <h2 class="text-lg font-semibold text-textPrimary mb-3">UI / UX Design &amp; Prototyping</h2>
+            <p class="text-sm text-textSecondary mb-5 leading-relaxed">
+              Crafting intuitive user flows, diegetic HUD elements, and responsive menu systems tailored to player ergonomics.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Figma Wireframing &amp; Flows</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Diegetic &amp; Spatial UI</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">HUD Information Hierarchy</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Iconography &amp; Card Frames</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Accessibility &amp; Readability</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3: Programming & Engine -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emeraldLight">03 / Technical</span>
+              <span class="font-mono text-xs text-sage">Implementation</span>
+            </div>
+            <h2 class="text-lg font-semibold text-textPrimary mb-3">Engine &amp; Gameplay Scripting</h2>
+            <p class="text-sm text-textSecondary mb-5 leading-relaxed">
+              Translating design specs into clean, modular scripts and interactive UI bindings directly inside the engine.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Unity 6</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">C# Gameplay Programming</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Unity UI Toolkit (UXML/USS)</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">ScriptableObjects</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Git &amp; Version Control</span>
+            </div>
+          </div>
+
+          <!-- Pillar 4: 3D Art & Visuals -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs text-emeraldLight">04 / Visual Craft</span>
+              <span class="font-mono text-xs text-sage">Asset Pipeline</span>
+            </div>
+            <h2 class="text-lg font-semibold text-textPrimary mb-3">3D Art, Materials &amp; Lighting</h2>
+            <p class="text-sm text-textSecondary mb-5 leading-relaxed">
+              Building optimized props, stylized characters, and atmospheric lighting setups that reinforce gameplay readability.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Blender 3D Modeling</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Substance 3D Painter</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">PS2 / Retro Low-Poly</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">UV Unwrapping &amp; Baking</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">URP Lighting &amp; Post-FX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         PAGE 6: CONTACT
+         =================================================================== -->
+    <div id="page-contact" class="page-view hidden">
+      <section class="max-w-5xl mx-auto px-6 sm:px-8 pt-14 pb-20">
+        <!-- Page Header -->
+        <div class="border-b border-borderSubtle pb-8 mb-12">
+          <span class="font-mono text-xs text-emeraldLight block mb-2">Contact</span>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-textPrimary mb-3">
+            Let’s build something memorable
+          </h1>
+          <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
+            Available for game design and UI/UX internships, junior roles, and creative game jam collaborations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+          <!-- Left Column: Direct Channels -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+              <span class="font-mono text-xs text-sage block mb-1">Direct Email</span>
+              <p class="font-mono text-sm text-textPrimary break-all mb-4">doikovdanylo@gmail.com</p>
+              <div class="flex flex-wrap gap-2">
+                <a href="mailto:doikovdanylo@gmail.com" class="px-3.5 py-2 rounded-lg bg-emeraldPrimary text-textPrimary font-medium text-xs hover:bg-emeraldLight hover:text-obsidian transition-colors">
+                  Send Email
+                </a>
+                <button type="button" data-copy-email class="px-3.5 py-2 rounded-lg bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary font-mono text-xs transition-colors">
+                  Copy Address
+                </button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-3">
+              <span class="font-mono text-xs text-sage block mb-2">Profiles &amp; Links</span>
+
+              <a href="https://moarneal.itch.io/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">Itch.io</span>
+                  <span class="font-mono text-xs text-textMuted">moarneal.itch.io</span>
+                </div>
+                <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">&nearr;</span>
+              </a>
+
+              <a href="https://sketchfab.com/danylo.doikov" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">Sketchfab</span>
+                  <span class="font-mono text-xs text-textMuted">sketchfab.com/danylo.doikov</span>
+                </div>
+                <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">&nearr;</span>
+              </a>
+
+              <a href="https://github.com/Doikov-Danylo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">GitHub</span>
+                  <span class="font-mono text-xs text-textMuted">github.com/Doikov-Danylo</span>
+                </div>
+                <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">&nearr;</span>
+              </a>
+
+              <button type="button" data-copy-discord class="w-full text-left flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">Discord</span>
+                  <span class="font-mono text-xs text-textMuted">@moarneal</span>
+                </div>
+                <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Message Composer -->
+          <div class="lg:col-span-3">
+            <form id="contact-form" class="rounded-2xl bg-surface border border-borderSubtle p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b border-borderSubtle pb-4">
+                <h2 class="text-base font-semibold text-textPrimary">Quick Message Composer</h2>
+                <span class="font-mono text-xs text-sage">Opens your mail client</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="senderName" class="block font-mono text-xs text-sage mb-1.5">Your Name</label>
+                  <input id="senderName" name="senderName" type="text" required placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-textPrimary placeholder-textMuted focus:outline-none focus:border-emeraldPrimary transition-colors" />
+                </div>
+                <div>
+                  <label for="senderTopic" class="block font-mono text-xs text-sage mb-1.5">Topic</label>
+                  <select id="senderTopic" name="senderTopic" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-textPrimary focus:outline-none focus:border-emeraldPrimary transition-colors">
+                    <option value="Internship / Junior Role">Internship / Junior Role</option>
+                    <option value="Game Design / UI/UX Collaboration">Game Design / UI/UX Collaboration</option>
+                    <option value="Feedback on a Project">Feedback on a Project</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="senderMessage" class="block font-mono text-xs text-sage mb-1.5">Message</label>
+                <textarea id="senderMessage" name="senderMessage" rows="5" required placeholder="Tell me a bit about your project, team, or role..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-sm text-textPrimary placeholder-textMuted focus:outline-none focus:border-emeraldPrimary transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="flex items-center justify-between pt-2">
+                <span class="font-mono text-xs text-textMuted">Kortrijk, Belgium (CET)</span>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-sm hover:bg-emeraldLight hover:text-obsidian transition-colors">
+                  Compose Email &rarr;
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer style="background-color: #030D0B;" class="border-t border-borderSubtle">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-textMuted font-mono">
+      <div>
+        &copy; <span id="currentYear"></span> Danylo Doikov — Game Designer | UI/UX
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#home" data-route="home" class="hover:text-emeraldLight transition-colors">Home</a>
+        <a href="#about" data-route="about" class="hover:text-emeraldLight transition-colors">About</a>
+        <a href="#projects" data-route="projects" class="hover:text-emeraldLight transition-colors">Projects</a>
+        <a href="#art" data-route="art" class="hover:text-emeraldLight transition-colors">Art</a>
+        <a href="#skills" data-route="skills" class="hover:text-emeraldLight transition-colors">Skills</a>
+        <a href="#contact" data-route="contact" class="hover:text-emeraldLight transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-surfaceElevated border border-emeraldPrimary/40 text-xs font-mono text-emeraldLight shadow-lg">
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
   </div>
 
-  <h2>Contact</h2>
-  <p><a href="mailto:you@example.com">Email</a> • <a href="https://github.com/doikov-danylo">GitHub</a> • <a href="https://linkedin.com/in/doikov-danylo">LinkedIn</a></p>
+  <!-- Application Data & Routing Logic -->
+  <script>
+    (function () {
+      // 1. Portfolio Dataset: Game Projects
+      const gameProjects = [
+        {
+          id: 'caviar-run',
+          title: 'Caviar Run',
+          category: 'systems',
+          categoryLabel: 'Arcade Runner & Risk-Reward',
+          role: 'Game Designer & UI/UX',
+          featured: true,
+          summary: 'Fast-paced arcade run where players dash through perilous kitchens and banquet halls to collect and protect fragile caviar jars.',
+          overview: 'Caviar Run was built around a clear tension hook: moving as fast as possible while carrying fragile cargo that punishes reckless collisions. Every corridor and kitchen hazard forces the player to choose between a safe, slower route or a narrow shortcut that multiplies their final score.',
+          takeaways: 'Playtesting showed that players struggled when cargo health was hidden in a corner bar. Moving the jar stability feedback directly onto a crisp diegetic gauge near the player immediately improved reaction times and made near-misses feel thrilling.',
+          highlights: [
+            'Designed momentum-based movement and dash mechanics balanced around fragile cargo stability.',
+            'Created high-contrast diegetic jar-integrity indicators and brisk combo feedback.',
+            'Tuned obstacle pacing and shortcut risk-reward routes for replayable score runs.'
+          ],
+          tags: ['Unity 6', 'C#', 'Arcade Systems', 'Game Feel'],
+          link: 'https://moarneal.itch.io/',
+          linkText: 'Play on Itch.io',
+          svg: `
+            <svg viewBox="0 0 400 200" class="w-full h-full">
+              <rect width="400" height="200" fill="#092328" />
+              <line x1="30" y1="154" x2="370" y2="154" stroke="#12544F" stroke-width="2" />
+              <path d="M 45 154 L 130 112 L 225 126 L 345 64" fill="none" stroke="#2A835F" stroke-width="2" />
+              <ellipse cx="225" cy="96" rx="22" ry="11" fill="#12544F" stroke="#8BBB92" stroke-width="1.5" />
+              <path d="M 203 96 L 203 114 A 22 11 0 0 0 247 114 L 247 96" fill="#030D0B" stroke="#2A835F" stroke-width="1.5" />
+              <circle cx="218" cy="95" r="3" fill="#8BBB92" />
+              <circle cx="226" cy="93" r="3" fill="#2A835F" />
+              <circle cx="233" cy="96" r="3" fill="#8BBB92" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">RUN // CAVIAR CARGO</text>
+            </svg>`
+        },
+        {
+          id: 'milkman',
+          title: 'Milkman (Game Jam)',
+          category: 'prototype',
+          categoryLabel: 'Game Jam Production',
+          role: 'Game Designer & Gameplay Scripter',
+          featured: true,
+          summary: 'Time-boxed game jam entry challenging players to complete chaotic morning milk deliveries before sunrise across tricky neighborhood routes.',
+          overview: 'Created under a tight game jam deadline, Milkman focuses on immediate pick-up-and-play clarity. Players sprint and weave through suburban obstacles while tossing milk bottles onto marked porches before the morning timer expires.',
+          takeaways: 'Shipping within a jam window reinforced the value of locking down core controls in the first few hours. Generous throw-arc previews and snappy audio-visual hit confirmation turned a simple delivery rule into an addictive loop.',
+          highlights: [
+            'Scoped, prototyped, and shipped a complete playable loop within strict game jam time constraints.',
+            'Built snappy bottle-toss physics, doorstep target zones, and escalating route hazards.',
+            'Designed clear on-screen delivery counters and timer feedback for instant player readability.'
+          ],
+          tags: ['Game Jam', 'Unity', 'C#', 'Rapid Prototyping'],
+          link: 'https://moarneal.itch.io/',
+          linkText: 'Play Jam Build on Itch.io',
+          svg: `
+            <svg viewBox="0 0 400 200" class="w-full h-full">
+              <rect width="400" height="200" fill="#092328" />
+              <path d="M 85 145 Q 195 42 305 135" fill="none" stroke="#8BBB92" stroke-width="1.5" stroke-dasharray="4 4" />
+              <rect x="182" y="72" width="22" height="38" rx="4" transform="rotate(-18 193 91)" fill="#030D0B" stroke="#8BBB92" stroke-width="1.6" />
+              <rect x="186" y="64" width="14" height="8" rx="2" transform="rotate(-18 193 68)" fill="#12544F" stroke="#2A835F" stroke-width="1.2" />
+              <polygon points="282,148 312,126 342,148 342,172 282,172" fill="#030D0B" stroke="#12544F" stroke-width="1.5" />
+              <circle cx="312" cy="148" r="5" fill="#2A835F" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">JAM // MORNING ROUTE</text>
+            </svg>`
+        },
+        {
+          id: 'asteroid-ux',
+          title: 'Asteroid (UX Experience)',
+          category: 'uiux',
+          categoryLabel: 'UI/UX & Telemetry Experience',
+          role: 'UI/UX Designer',
+          featured: true,
+          summary: 'Reimagined arcade space survival focused on tactile cockpit telemetry, peripheral threat indicators, and clean diegetic HUD hierarchy.',
+          overview: 'Asteroid (UX Experience) began as a UX case study: how can a fast 360-degree space shooter communicate off-screen hazards, thrust inertia, and weapon heat without forcing the player to take their eyes off their ship?',
+          takeaways: 'By anchoring radial threat arcs and subtle thruster telemetry around the central craft, players could track incoming asteroids purely through peripheral vision while keeping the screen uncluttered.',
+          highlights: [
+            'Replaced cluttered screen-edge numbers with radial proximity arcs and vector velocity cues.',
+            'Designed crisp thruster, shield, and weapon-heat micro-interactions for zero-distraction piloting.',
+            'Validated HUD legibility and reaction times through iterative playtest sessions.'
+          ],
+          tags: ['UI/UX Design', 'Figma', 'Unity UI', 'Telemetry HUD'],
+          link: 'https://moarneal.itch.io/',
+          linkText: 'Explore UX Prototype',
+          svg: `
+            <svg viewBox="0 0 400 200" class="w-full h-full">
+              <rect width="400" height="200" fill="#092328" />
+              <circle cx="200" cy="102" r="58" fill="none" stroke="#12544F" stroke-width="1.2" />
+              <path d="M 152 68 A 58 58 0 0 1 248 68" fill="none" stroke="#2A835F" stroke-width="2" />
+              <polygon points="200,84 212,114 200,107 188,114" fill="#030D0B" stroke="#8BBB92" stroke-width="1.6" />
+              <polygon points="282,58 298,64 294,80 278,76" fill="#12544F" stroke="#8BBB92" stroke-width="1.3" />
+              <line x1="212" y1="96" x2="274" y2="70" stroke="#2A835F" stroke-opacity="0.6" stroke-dasharray="3 3" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">UX // RADIAL THREAT HUD</text>
+            </svg>`
+        },
+        {
+          id: 'pos',
+          title: 'Pos',
+          category: 'systems',
+          categoryLabel: 'Spatial Swapping Puzzle-Action',
+          role: 'Lead Mechanic & Level Designer',
+          featured: false,
+          summary: 'Puzzle-action game built around instantaneously swapping positions with marked objects, hazards, and enemies to traverse levels.',
+          overview: 'Pos explores how a single spatial rule—instantaneous position swapping—can drive both platforming traversal and tactical combat. Players aim at valid anchors or foes to trade places, using inherited momentum to cross gaps or redirect incoming projectiles.',
+          takeaways: 'The biggest UX challenge was spatial disorientation after rapid mid-air swaps. Adding a brief directional ghost silhouette and subtle camera ease ensured players always understood their new orientation.',
+          highlights: [
+            'Engineered a clear line-of-sight targeting reticle and ghost-silhouette preview prior to each swap.',
+            'Designed progressive level puzzles combining momentum conservation with spatial position swaps.',
+            'Tuned brief hit-stop and directional trail feedback so swaps remain readable at high speed.'
+          ],
+          tags: ['Mechanic Design', 'Unity', 'C#', 'Puzzle Levels'],
+          link: 'https://moarneal.itch.io/',
+          linkText: 'Play on Itch.io',
+          svg: `
+            <svg viewBox="0 0 400 200" class="w-full h-full">
+              <rect width="400" height="200" fill="#092328" />
+              <rect x="96" y="76" width="44" height="44" rx="8" fill="#030D0B" stroke="#8BBB92" stroke-width="1.8" />
+              <rect x="260" y="76" width="44" height="44" rx="8" fill="#12544F" stroke="#8BBB92" stroke-width="1.8" stroke-dasharray="4 3" />
+              <path d="M 148 86 Q 200 54 252 86" fill="none" stroke="#2A835F" stroke-width="1.6" />
+              <polygon points="252,86 243,82 246,91" fill="#2A835F" />
+              <path d="M 252 110 Q 200 142 148 110" fill="none" stroke="#8BBB92" stroke-width="1.6" />
+              <polygon points="148,110 157,114 154,105" fill="#8BBB92" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">MECHANIC // POSITION SWAP</text>
+            </svg>`
+        }
+      ];
+
+      // 2. Portfolio Dataset: Art & Visual Studies
+      const artPieces = [
+        {
+          id: 'artisans-desk',
+          title: "Artisan's Desk",
+          category: '3D Prop & Diorama',
+          specs: 'Blender with Substance Painter and PBR',
+          featured: true,
+          summary: 'Hero workstation diorama packed with handcrafted tools, warm directional lamp lighting, and layered wood, brass, and leather wear.',
+          overview: "Artisan's Desk tells a quiet environmental story through cluttered craft tools, worn leather notebooks, and warm focused desk lighting. The scene was composed to practice storytelling through surface wear and material contrast.",
+          takeaways: 'Balancing roughness values between polished brass instruments and matte oiled timber created clear visual separation under a single warm key light.',
+          highlights: [
+            'Modeled modular desktop props with clean bevels and optimized silhouette readability.',
+            'Layered edge wear, dust accumulation, and wood-grain roughness variation in Substance Painter.',
+            'Composed warm-to-cool key lighting to draw focus to the central workspace.'
+          ],
+          tags: ['Blender', 'Substance Painter', '3D Diorama', 'PBR'],
+          link: 'https://sketchfab.com/danylo.doikov',
+          linkText: 'View on Sketchfab',
+          svg: `
+            <svg viewBox="0 0 400 220" class="w-full h-full">
+              <rect width="400" height="220" fill="#092328" />
+              <polygon points="75,145 200,112 325,145 200,178" fill="#030D0B" stroke="#2A835F" stroke-width="1.5" />
+              <line x1="95" y1="152" x2="95" y2="195" stroke="#12544F" stroke-width="3" />
+              <line x1="305" y1="152" x2="305" y2="195" stroke="#12544F" stroke-width="3" />
+              <path d="M 140 132 L 125 82 L 160 68" fill="none" stroke="#8BBB92" stroke-width="2" />
+              <polygon points="154,62 174,72 158,84" fill="#12544F" stroke="#8BBB92" stroke-width="1.2" />
+              <polygon points="162,78 210,138 125,138" fill="#2A835F" fill-opacity="0.22" />
+              <rect x="215" y="122" width="44" height="26" rx="3" fill="#12544F" stroke="#8BBB92" stroke-width="1.2" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">DIORAMA // ARTISAN DESK</text>
+            </svg>`
+        },
+        {
+          id: 'stylized-level',
+          title: 'Stylized Level',
+          category: '3D Environment Art',
+          specs: 'Blender with Unity URP and Trim Sheets',
+          featured: true,
+          summary: 'Modular stylized game environment focusing on readable player sightlines, hand-painted color gradients, and atmospheric depth.',
+          overview: 'Designed from a level-designer perspective first, Stylized Level combines modular architectural kits with bold shape language so players can immediately distinguish walkable paths, climbable ledges, and landmark objectives.',
+          takeaways: 'Using value gradients—darker grounded bases transitioning to brighter upper silhouettes—naturally guides the player’s eye toward key navigation landmarks.',
+          highlights: [
+            'Built reusable architectural trim sheets and foliage clusters for rapid level assembly.',
+            'Balanced value contrast between walkable stone pathways and surrounding environmental silhouettes.',
+            'Lit in Unity URP with soft volumetric fog and custom rim-light accents.'
+          ],
+          tags: ['Blender', 'Unity URP', 'Environment Art', 'Stylized'],
+          link: 'https://sketchfab.com/danylo.doikov',
+          linkText: 'View on Sketchfab',
+          svg: `
+            <svg viewBox="0 0 400 220" class="w-full h-full">
+              <rect width="400" height="220" fill="#092328" />
+              <polygon points="30,175 135,92 245,175" fill="#030D0B" stroke="#12544F" stroke-width="1.5" />
+              <polygon points="155,175 275,78 375,175" fill="#12544F" stroke="#2A835F" stroke-width="1.5" />
+              <path d="M 165 175 Q 200 142 235 175" fill="none" stroke="#8BBB92" stroke-width="1.5" />
+              <circle cx="275" cy="54" r="14" fill="none" stroke="#8BBB92" stroke-width="1.2" />
+              <line x1="20" y1="175" x2="380" y2="175" stroke="#12544F" stroke-width="1.5" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">ENVIRONMENT // STYLIZED LEVEL</text>
+            </svg>`
+        },
+        {
+          id: 'robuddy',
+          title: 'Robuddy',
+          category: '3D Character & Hard-Surface',
+          specs: 'Blender with Rigging and PBR Materials',
+          featured: true,
+          summary: 'Expressive companion robot character featuring articulated joints, emissive visor expressions, and brushed enamel surface wear.',
+          overview: 'Robuddy was designed as a friendly in-game companion capable of communicating state changes—such as alert, curiosity, or low battery—entirely through posture and animated visor glyphs.',
+          takeaways: 'Keeping mechanical joint clearances clean during modeling made rigging and weight painting straightforward for responsive idle and movement cycles.',
+          highlights: [
+            'Designed clean mechanical pivot joints suitable for game-engine skeletal animation.',
+            'Created modular visor screen decals to convey gameplay states without dialogue.',
+            'Textured painted metal panels with subtle edge chips and anodized accents.'
+          ],
+          tags: ['Character Art', 'Blender', 'Hard-Surface', 'Rigging'],
+          link: 'https://sketchfab.com/danylo.doikov',
+          linkText: 'View on Sketchfab',
+          svg: `
+            <svg viewBox="0 0 400 220" class="w-full h-full">
+              <rect width="400" height="220" fill="#092328" />
+              <line x1="200" y1="36" x2="200" y2="56" stroke="#8BBB92" stroke-width="1.5" />
+              <circle cx="200" cy="33" r="4" fill="#8BBB92" />
+              <rect x="148" y="56" width="104" height="64" rx="14" fill="#030D0B" stroke="#2A835F" stroke-width="1.6" />
+              <rect x="162" y="70" width="76" height="36" rx="8" fill="#092328" stroke="#12544F" stroke-width="1.2" />
+              <circle cx="182" cy="88" r="5" fill="#8BBB92" />
+              <circle cx="218" cy="88" r="5" fill="#8BBB92" />
+              <rect x="164" y="126" width="72" height="52" rx="10" fill="#12544F" stroke="#8BBB92" stroke-width="1.3" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">CHARACTER // ROBUDDY</text>
+            </svg>`
+        },
+        {
+          id: 'kart',
+          title: 'Kart',
+          category: '3D Vehicle Asset',
+          specs: 'Blender with Substance Painter and Low-Poly',
+          featured: false,
+          summary: 'Stylized arcade racing kart built with exposed tubular chassis geometry, chunky treaded tires, and tuned game-ready topology.',
+          overview: 'Built for an arcade racing prototype, Kart emphasizes exaggerated wheel proportions and an open tubular frame so suspension compression and drift angles remain readable from a third-person chase camera.',
+          takeaways: 'Separating wheel hubs, steering linkage, and chassis panels into clean sub-meshes allowed direct script-driven wheel rotation and tilt feedback in Unity.',
+          highlights: [
+            'Modeled tubular roll-cage frame, steering column, and rear engine block with clean quad flow.',
+            'Baked high-to-low poly normal details for tire treads and mechanical fasteners.',
+            'Authored vibrant racing livery masks for easy team-color customization.'
+          ],
+          tags: ['Vehicle Art', 'Blender', 'Substance Painter', 'Game Ready'],
+          link: 'https://sketchfab.com/danylo.doikov',
+          linkText: 'View on Sketchfab',
+          svg: `
+            <svg viewBox="0 0 400 220" class="w-full h-full">
+              <rect width="400" height="220" fill="#092328" />
+              <path d="M 95 140 L 135 108 L 235 108 L 295 130 L 305 145 L 95 145 Z" fill="#030D0B" stroke="#2A835F" stroke-width="1.6" />
+              <path d="M 165 108 L 185 84 L 215 84" fill="none" stroke="#8BBB92" stroke-width="1.5" />
+              <circle cx="132" cy="148" r="22" fill="#12544F" stroke="#8BBB92" stroke-width="1.8" />
+              <circle cx="132" cy="148" r="9" fill="none" stroke="#8BBB92" stroke-width="1.2" />
+              <circle cx="268" cy="148" r="24" fill="#12544F" stroke="#8BBB92" stroke-width="1.8" />
+              <circle cx="268" cy="148" r="10" fill="none" stroke="#8BBB92" stroke-width="1.2" />
+              <line x1="55" y1="172" x2="345" y2="172" stroke="#12544F" stroke-width="1.5" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">VEHICLE // ARCADE KART</text>
+            </svg>`
+        },
+        {
+          id: 'empty-vessel-ui',
+          title: 'Empty Vessel UI',
+          category: 'Game UI & Visual Direction',
+          specs: 'Figma with Custom Vector Frames and Unity UI',
+          featured: false,
+          summary: 'Minimalist dark-fantasy HUD, soul-vessel gauge, and inventory interface crafted for an atmospheric action-exploration concept.',
+          overview: 'Empty Vessel UI explores how delicate ornamental framing can coexist with strict functional clarity. The HUD anchors resource gauges in the top-left corner while keeping quick-slot equipment readable at a glance.',
+          takeaways: 'Testing the interface over dark and bright environment backdrops led to subtle dark backing vignettes behind thin filigree lines so contrast never drops during combat.',
+          highlights: [
+            'Designed custom filigree vessel gauges that animate fluidly as player resources deplete.',
+            'Built crisp monochrome item iconography with high-contrast hover and selection states.',
+            'Structured responsive screen layouts in Figma ready for Unity UI Toolkit export.'
+          ],
+          tags: ['UI Design', 'Figma', 'Iconography', 'HUD System'],
+          link: 'https://sketchfab.com/danylo.doikov',
+          linkText: 'View Profile on Sketchfab',
+          svg: `
+            <svg viewBox="0 0 400 220" class="w-full h-full">
+              <rect width="400" height="220" fill="#092328" />
+              <circle cx="115" cy="110" r="42" fill="#030D0B" stroke="#2A835F" stroke-width="1.6" />
+              <circle cx="115" cy="110" r="32" fill="none" stroke="#8BBB92" stroke-dasharray="6 4" stroke-width="1.2" />
+              <polygon points="115,84 131,110 115,136 99,110" fill="#2A835F" fill-opacity="0.3" stroke="#8BBB92" stroke-width="1.4" />
+              <rect x="180" y="76" width="155" height="16" rx="4" fill="#030D0B" stroke="#8BBB92" stroke-width="1.2" />
+              <rect x="183" y="79" width="108" height="10" rx="2" fill="#2A835F" />
+              <rect x="180" y="102" width="120" height="12" rx="4" fill="#030D0B" stroke="#12544F" stroke-width="1.2" />
+              <rect x="183" y="105" width="76" height="6" rx="2" fill="#8BBB92" />
+              <rect x="180" y="126" width="32" height="32" rx="6" fill="#12544F" stroke="#2A835F" stroke-width="1.2" />
+              <rect x="220" y="126" width="32" height="32" rx="6" fill="#030D0B" stroke="#12544F" stroke-width="1.2" />
+              <rect x="260" y="126" width="32" height="32" rx="6" fill="#030D0B" stroke="#12544F" stroke-width="1.2" />
+              <text x="24" y="28" fill="#8BBB92" font-family="JetBrains Mono, monospace" font-size="10">INTERFACE // EMPTY VESSEL UI</text>
+            </svg>`
+        }
+      ];
+
+      // 3. Render Helper Functions
+      function createProjectCardHTML(project) {
+        const tagsHtml = project.tags
+          .map(t => `<span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">${t}</span>`)
+          .join('');
+
+        return `
+          <a href="#project/${project.id}" data-route="project/${project.id}" data-project-id="${project.id}" data-category="${project.category}" class="portfolio-card block rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-44 w-full bg-obsidian border-b border-borderSubtle overflow-hidden relative">
+                ${project.svg}
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-borderSubtle font-mono text-[10px] text-emeraldLight">
+                  Open Page &rarr;
+                </span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <span class="font-mono text-[11px] text-sage block mb-1.5">${project.categoryLabel}</span>
+                <h3 class="text-lg font-semibold text-textPrimary group-hover:text-emeraldLight transition-colors mb-2">${project.title}</h3>
+                <p class="text-sm text-textSecondary leading-relaxed line-clamp-3">${project.summary}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 flex flex-wrap gap-1.5">
+              ${tagsHtml}
+            </div>
+          </a>
+        `;
+      }
+
+      function createArtCardHTML(art) {
+        const tagsHtml = art.tags
+          .map(t => `<span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">${t}</span>`)
+          .join('');
+
+        return `
+          <a href="#art/${art.id}" data-route="art/${art.id}" data-art-id="${art.id}" class="portfolio-card block rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-48 w-full bg-obsidian border-b border-borderSubtle overflow-hidden relative">
+                ${art.svg}
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-borderSubtle font-mono text-[10px] text-emeraldLight">
+                  Open Page &rarr;
+                </span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <span class="font-mono text-[11px] text-sage block mb-1.5">${art.category}</span>
+                <h3 class="text-lg font-semibold text-textPrimary group-hover:text-emeraldLight transition-colors mb-2">${art.title}</h3>
+                <p class="text-sm text-textSecondary leading-relaxed line-clamp-2">${art.summary}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 flex flex-wrap gap-1.5">
+              ${tagsHtml}
+            </div>
+          </a>
+        `;
+      }
+
+      // Populate Home & Dedicated Grids
+      const homeProjectsGrid = document.getElementById('home-projects-grid');
+      const fullProjectsGrid = document.getElementById('full-projects-grid');
+      const homeArtGrid = document.getElementById('home-art-grid');
+      const fullArtGrid = document.getElementById('full-art-grid');
+
+      if (homeProjectsGrid) {
+        homeProjectsGrid.innerHTML = gameProjects.filter(p => p.featured).map(createProjectCardHTML).join('');
+      }
+      if (fullProjectsGrid) {
+        fullProjectsGrid.innerHTML = gameProjects.map(createProjectCardHTML).join('');
+      }
+      if (homeArtGrid) {
+        homeArtGrid.innerHTML = artPieces.filter(a => a.featured).map(createArtCardHTML).join('');
+      }
+      if (fullArtGrid) {
+        fullArtGrid.innerHTML = artPieces.map(createArtCardHTML).join('');
+      }
+
+      // Set footer year
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 4. Multi-Page Hash Routing (Top-level pages + Individual Project/Art pages)
+      const topLevelRoutes = ['home', 'about', 'projects', 'art', 'skills', 'contact'];
+      const allPageIds = ['home', 'about', 'projects', 'art', 'skills', 'contact', 'detail'];
+
+      function showOnlyPage(pageId) {
+        allPageIds.forEach(id => {
+          const el = document.getElementById(`page-${id}`);
+          if (el) {
+            if (id === pageId) {
+              el.classList.remove('hidden');
+            } else {
+              el.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      function setActiveNav(navRoute) {
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.dataset.route === navRoute) {
+            link.classList.add('nav-link-active');
+          } else {
+            link.classList.remove('nav-link-active');
+          }
+        });
+      }
+
+      function renderDetailPage(type, itemId) {
+        const isArt = type === 'art';
+        const collection = isArt ? artPieces : gameProjects;
+        const index = collection.findIndex(entry => entry.id === itemId);
+
+        if (index === -1) {
+          navigateTo(isArt ? 'art' : 'projects');
+          return;
+        }
+
+        const item = collection[index];
+        const prevItem = collection[(index - 1 + collection.length) % collection.length];
+        const nextItem = collection[(index + 1) % collection.length];
+        const parentRoute = isArt ? 'art' : 'projects';
+        const parentLabel = isArt ? 'Art' : 'Game Projects';
+
+        // Breadcrumbs & Back Links
+        const backCrumb = document.getElementById('detailBackCrumb');
+        backCrumb.href = `#${parentRoute}`;
+        backCrumb.dataset.route = parentRoute;
+        backCrumb.textContent = parentLabel;
+
+        document.getElementById('detailCurrentCrumb').textContent = item.title;
+
+        const backBtn = document.getElementById('detailBackBtn');
+        backBtn.href = `#${parentRoute}`;
+        backBtn.dataset.route = parentRoute;
+        document.getElementById('detailBackText').textContent = `Back to ${parentLabel}`;
+
+        // Header & Hero Visual
+        document.getElementById('detailCategory').textContent = isArt ? item.category : item.categoryLabel;
+        document.getElementById('detailTitle').textContent = item.title;
+        document.getElementById('detailSummary').textContent = item.summary;
+        document.getElementById('detailVisual').innerHTML = item.svg;
+        document.getElementById('detailSpecLabel').textContent = isArt ? item.specs : item.role;
+        document.getElementById('detailStatusLabel').textContent = isArt ? '3D / Visual Study' : 'Game Design Case Study';
+
+        // Body Copy & Highlights
+        document.getElementById('detailOverviewText').textContent = item.overview || item.summary;
+        document.getElementById('detailTakeawaysText').textContent = item.takeaways || '';
+
+        const highlightsEl = document.getElementById('detailHighlights');
+        highlightsEl.innerHTML = item.highlights
+          .map(h => `
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian border border-borderSubtle text-xs sm:text-sm text-textSecondary">
+              <span class="text-emeraldPrimary font-mono font-semibold mt-0.5">+</span>
+              <span class="leading-relaxed">${h}</span>
+            </div>
+          `)
+          .join('');
+
+        // Metadata Sidebar
+        document.getElementById('detailRole').textContent = isArt ? item.specs : item.role;
+        document.getElementById('detailDiscipline').textContent = isArt ? item.category : item.categoryLabel;
+
+        const tagsEl = document.getElementById('detailTags');
+        tagsEl.innerHTML = item.tags
+          .map(t => `<span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-sage">${t}</span>`)
+          .join('');
+
+        const extLink = document.getElementById('detailExternalLink');
+        extLink.href = item.link;
+        document.getElementById('detailExternalLinkText').textContent = item.linkText;
+
+        // Previous / Next Navigation
+        const prefix = isArt ? 'art' : 'project';
+        const prevLink = document.getElementById('detailPrevLink');
+        prevLink.href = `#${prefix}/${prevItem.id}`;
+        prevLink.dataset.route = `${prefix}/${prevItem.id}`;
+        document.getElementById('detailPrevTitle').textContent = prevItem.title;
+
+        const nextLink = document.getElementById('detailNextLink');
+        nextLink.href = `#${prefix}/${nextItem.id}`;
+        nextLink.dataset.route = `${prefix}/${nextItem.id}`;
+        document.getElementById('detailNextTitle').textContent = nextItem.title;
+
+        showOnlyPage('detail');
+        setActiveNav(parentRoute);
+      }
+
+      function safeUpdateHash(hashValue) {
+        try {
+          if (window.location.hash !== hashValue) {
+            history.pushState(null, '', hashValue);
+          }
+        } catch (err) {
+          try {
+            window.location.hash = hashValue;
+          } catch (e) {
+            // Ignore restricted iframe history errors
+          }
+        }
+      }
+
+      function handleRoute(rawHash, updateHistory = false) {
+        const clean = (rawHash || '').replace(/^#/, '').trim();
+
+        if (clean.startsWith('project/')) {
+          const slug = clean.slice('project/'.length);
+          if (updateHistory) {
+            safeUpdateHash(`#project/${slug}`);
+          }
+          renderDetailPage('project', slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        if (clean.startsWith('art/')) {
+          const slug = clean.slice('art/'.length);
+          if (updateHistory) {
+            safeUpdateHash(`#art/${slug}`);
+          }
+          renderDetailPage('art', slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const targetRoute = topLevelRoutes.includes(clean.toLowerCase()) ? clean.toLowerCase() : 'home';
+        showOnlyPage(targetRoute);
+        setActiveNav(targetRoute);
+
+        if (updateHistory) {
+          safeUpdateHash(`#${targetRoute}`);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function navigateTo(routeName) {
+        handleRoute(routeName, true);
+      }
+
+      // Attach route listeners
+      document.addEventListener('click', (e) => {
+        const routeTrigger = e.target.closest('[data-route]');
+        if (routeTrigger) {
+          e.preventDefault();
+          navigateTo(routeTrigger.dataset.route);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        handleRoute(window.location.hash, false);
+      });
+
+      // Initialize initial route
+      handleRoute(window.location.hash || 'home', false);
+
+      // 5. Project Category Filtering (on #projects page)
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.projectFilter;
+
+          // Update active filter button style
+          document.querySelectorAll('.project-filter-btn').forEach(b => {
+            b.className = 'project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-surface text-textSecondary border border-borderSubtle hover:text-textPrimary transition-colors';
+          });
+          btn.className = 'project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-emeraldPrimary/15 text-emeraldLight border border-emeraldPrimary/40 transition-colors';
+
+          // Filter cards
+          if (fullProjectsGrid) {
+            fullProjectsGrid.querySelectorAll('[data-project-id]').forEach(card => {
+              if (filter === 'all' || card.dataset.category === filter) {
+                card.classList.remove('hidden');
+              } else {
+                card.classList.add('hidden');
+              }
+            });
+          }
+        });
+      });
+
+      // 6. Clipboard Copy & Contact Form
+      let toastTimeout;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      }
+
+      function copyTextFallback(text, label) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(label + ' copied: ' + text);
+        } catch (err) {
+          showToast(text);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      document.querySelectorAll('[data-copy-email]').forEach(btn => {
+        btn.addEventListener('click', () => copyTextFallback('doikovdanylo@gmail.com', 'Email'));
+      });
+
+      document.querySelectorAll('[data-copy-discord]').forEach(btn => {
+        btn.addEventListener('click', () => copyTextFallback('@moarneal', 'Discord handle'));
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('senderName').value.trim();
+          const topic = document.getElementById('senderTopic').value;
+          const bodyText = document.getElementById('senderMessage').value.trim();
+
+          const subject = encodeURIComponent('[' + topic + '] from ' + name);
+          const body = encodeURIComponent(bodyText + '\n\n— ' + name);
+          showToast('Opening mail client...');
+          window.location.href = 'mailto:doikovdanylo@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+
+      // 7. Local Portrait File Preview Helper (for sandboxed preview environments)
+      const portraitInput = document.getElementById('portraitUploadInput');
+      if (portraitInput) {
+        portraitInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const objectUrl = URL.createObjectURL(file);
+          document.querySelectorAll('.portfolio-portrait').forEach((img) => {
+            img.src = objectUrl;
+          });
+          showToast('Portrait loaded in preview');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
