@@ -126,7 +126,7 @@
   <header style="background-color: rgba(3, 13, 11, 0.92);" class="sticky top-0 z-40 w-full backdrop-blur-md border-b border-borderSubtle">
     <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Brand / Home Link -->
-      <a href="#home" data-route="home" class="flex items-center gap-2.5 group shrink-0">
+      <a href="#home" data-route="home" aria-label="Go to Home page" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-emeraldPrimary group-hover:scale-110 transition-transform"></span>
         <span class="font-mono text-sm font-medium tracking-tight text-textPrimary group-hover:text-emeraldLight transition-colors">
           danylo.doikov
@@ -135,9 +135,6 @@
 
       <!-- Multi-Page Navigation Links -->
       <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1">
-        <a href="#home" data-route="home" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
-          Home
-        </a>
         <a href="#about" data-route="about" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-textSecondary border border-transparent hover:text-textPrimary hover:bg-surface transition-all whitespace-nowrap">
           About Me
         </a>
@@ -190,7 +187,15 @@
             <a href="#projects" data-route="projects" class="px-5 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-sm hover:bg-emeraldLight hover:text-obsidian transition-colors">
               Explore Game Projects
             </a>
-            <a href="#art" data-route="art" class="px-5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-textPrimary font-medium text-sm hover:bg-surfaceElevated transition-colors">
+            <a href="./Danylo_Doikov_CV.pdf" download="Danylo_Doikov_CV.pdf" data-cv-download class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface border border-borderSubtle text-textPrimary font-medium text-sm hover:bg-surfaceElevated transition-colors">
+              <svg class="w-4 h-4 text-emeraldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download CV</span>
+            </a>
+            <a href="#art" data-route="art" class="px-5 py-2.5 rounded-xl bg-transparent border border-borderSubtle text-textSecondary hover:text-textPrimary font-medium text-sm hover:bg-surface transition-colors">
               View Art Gallery
             </a>
             <a href="#contact" data-route="contact" class="px-5 py-2.5 rounded-xl bg-transparent border border-borderSubtle text-textSecondary hover:text-textPrimary font-medium text-sm hover:bg-surface transition-colors">
@@ -249,7 +254,7 @@
               <span class="font-mono text-xs text-sage block mb-2">Execution</span>
               <h3 class="text-base font-semibold text-textPrimary mb-2">Prototype to Polish</h3>
               <p class="text-sm text-textSecondary leading-relaxed">
-                Bridging C# gameplay scripting in Unity 6, UI Toolkit architecture, and custom 3D prop/environment art in Blender and Substance Painter.
+                Bridging C# gameplay scripting in Unity, UI Toolkit architecture, and custom 3D prop/environment art in Blender and Substance Painter.
               </p>
             </div>
           </div>
@@ -316,7 +321,7 @@
           </div>
           <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
             <h3 class="font-mono text-xs text-emeraldLight mb-2">Engine &amp; Code</h3>
-            <p class="text-sm text-textSecondary leading-relaxed">Unity 6, C# systems scripting, Unity UI Toolkit, and state machine architecture.</p>
+            <p class="text-sm text-textSecondary leading-relaxed">Unity, C# systems scripting, Unity UI Toolkit, and state machine architecture.</p>
           </div>
           <div class="rounded-2xl bg-surface border border-borderSubtle p-5">
             <h3 class="font-mono text-xs text-emeraldLight mb-2">3D Art &amp; Texturing</h3>
@@ -338,6 +343,9 @@
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="#contact" data-route="contact" class="px-5 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-sm hover:bg-emeraldLight hover:text-obsidian transition-colors">
               Contact Me
+            </a>
+            <a href="./Danylo_Doikov_CV.pdf" download="Danylo_Doikov_CV.pdf" data-cv-download class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-textPrimary hover:bg-surfaceElevated text-sm font-mono transition-colors">
+              <span>Download CV</span>
             </a>
             <button type="button" data-copy-email class="px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary text-sm font-mono transition-colors">
               Copy Email
@@ -363,100 +371,169 @@
           </p>
         </div>
 
-        <!-- Two-Column Bio & Facts -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+        <!-- Top Row: Introduction Bio & Portrait -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-14">
           <div class="lg:col-span-2 space-y-5 text-sm sm:text-base text-textSecondary leading-relaxed">
             <p class="text-textPrimary font-medium">
               Hi, I’m Danylo Doikov — a Game Designer and UI/UX specialist studying Digital Arts &amp; Entertainment (DAE) at Howest University of Applied Sciences.
             </p>
             <p>
-              My work sits at the intersection of gameplay systems, interface clarity, and environmental storytelling. Whether I am greyboxing a tense horror level, structuring a tactical deckbuilder’s turn economy, or building a clean diegetic HUD in Unity UI Toolkit, I focus on making every player decision feel legible, weighty, and rewarding.
+              My work sits at the intersection of gameplay systems, interface clarity, and environmental storytelling. Whether I am greyboxing a tense level, structuring a puzzle mechanic, or building a clean diegetic HUD in Unity UI Toolkit, I focus on making every player decision feel legible, weighty, and rewarding.
             </p>
             <p>
-              Because great UI/UX in games cannot be separated from visual craft, I also create my own 3D assets, low-poly character rigs, and PBR materials in Blender and Substance Painter. Understanding the full pipeline—from initial paper prototype to final shader and menu transition—allows me to collaborate smoothly with programmers, artists, and audio designers.
+              Because great UI/UX in games cannot be separated from visual craft, I also create my own 3D assets, low-poly character rigs, and PBR materials in Blender and Substance Painter. Understanding the full pipeline—from initial paper prototype to final shader and menu transition—allows me to collaborate smoothly across every aspect of game design.
             </p>
             <p>
-              Outside of university team productions, I build rapid solo prototypes on Itch.io to test unconventional controls, procedural encounters, and atmospheric UI layouts.
+              Outside of university team productions, I build rapid solo prototypes on Itch.io to test unconventional controls, spatial puzzles, and atmospheric UI layouts.
             </p>
           </div>
 
-          <!-- Quick Facts Sidebar Card -->
-          <aside class="space-y-6 h-fit">
-            <!-- Portrait Card -->
-            <div class="rounded-2xl bg-surface border border-borderSubtle p-3 group">
-              <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-borderSubtle">
-                <img
-                  src="./photo_2026-12-09_04-56-24.jpg"
-                  alt="Portrait of Danylo Doikov"
-                  onerror="this.onerror=null; this.src='https://placehold.co/480x600/092328/8BBB92?text=Danylo+Doikov';"
-                  class="portfolio-portrait w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div class="px-2 pt-3 pb-1 flex items-center justify-between font-mono text-[11px] text-sage">
-                <span>Danylo Doikov</span>
-                <label for="portraitUploadInput" class="text-emeraldLight hover:text-emeraldPrimary cursor-pointer transition-colors" title="Preview local photo file in browser">
-                  Load Photo
-                </label>
-                <input id="portraitUploadInput" type="file" accept="image/*" class="hidden" />
-              </div>
+          <!-- Portrait Card -->
+          <div class="rounded-2xl bg-surface border border-borderSubtle p-3 group max-w-sm lg:max-w-none w-full">
+            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian border border-borderSubtle">
+              <img
+                src="./photo_2026-12-09_04-56-24.jpg"
+                alt="Portrait of Danylo Doikov"
+                onerror="this.onerror=null; this.src='https://placehold.co/480x600/092328/8BBB92?text=Danylo+Doikov';"
+                class="portfolio-portrait w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+              />
             </div>
-
-            <!-- Facts Card -->
-            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-5">
-              <h2 class="font-mono text-xs text-emeraldLight border-b border-borderSubtle pb-3">
-                Quick Profile
-              </h2>
-              <div>
-                <span class="block font-mono text-xs text-textMuted mb-1">Role</span>
-                <span class="text-sm font-medium text-textPrimary">Game Designer | UI/UX</span>
-              </div>
-              <div>
-                <span class="block font-mono text-xs text-textMuted mb-1">Education</span>
-                <span class="text-sm font-medium text-textPrimary">Howest DAE (Digital Arts &amp; Entertainment)</span>
-              </div>
-              <div>
-                <span class="block font-mono text-xs text-textMuted mb-1">Location</span>
-                <span class="text-sm font-medium text-textPrimary">Kortrijk, Belgium</span>
-              </div>
-              <div>
-                <span class="block font-mono text-xs text-textMuted mb-1">Primary Engines &amp; Tools</span>
-                <span class="text-sm font-medium text-textPrimary">Unity 6, C#, Figma, Blender, Substance Painter</span>
-              </div>
-              <div class="pt-2">
-                <a href="#contact" data-route="contact" class="block w-full text-center px-4 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-xs hover:bg-emeraldLight hover:text-obsidian transition-colors">
-                  Reach Out
-                </a>
-              </div>
+            <div class="px-2 pt-3 pb-1 flex items-center justify-between font-mono text-[11px] text-sage">
+              <span>Danylo Doikov</span>
+              <label for="portraitUploadInput" class="text-emeraldLight hover:text-emeraldPrimary cursor-pointer transition-colors" title="Preview local photo file in browser">
+                Load Photo
+              </label>
+              <input id="portraitUploadInput" type="file" accept="image/*" class="hidden" />
             </div>
-          </aside>
+          </div>
         </div>
 
-        <!-- 3 Design Principles -->
-        <div class="border-t border-borderSubtle pt-14">
-          <span class="font-mono text-xs text-emeraldLight block mb-1.5">Core principles</span>
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary mb-8">How I approach design</h2>
+        <!-- Second Row: Quick Profile & How I Approach Design Side-by-Side -->
+        <div class="border-t border-borderSubtle pt-14 mb-14 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+          <!-- Quick Profile Card -->
+          <aside class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-5">
+            <h2 class="font-mono text-xs text-emeraldLight border-b border-borderSubtle pb-3">
+              Quick Profile
+            </h2>
+            <div>
+              <span class="block font-mono text-xs text-textMuted mb-1">Role</span>
+              <span class="text-sm font-medium text-textPrimary">Game Designer | UI/UX</span>
+            </div>
+            <div>
+              <span class="block font-mono text-xs text-textMuted mb-1">Education</span>
+              <span class="text-sm font-medium text-textPrimary">Howest DAE (Digital Arts &amp; Entertainment)</span>
+            </div>
+            <div>
+              <span class="block font-mono text-xs text-textMuted mb-1">Location</span>
+              <span class="text-sm font-medium text-textPrimary">Kortrijk, Belgium</span>
+            </div>
+            <div>
+              <span class="block font-mono text-xs text-textMuted mb-1">Primary Engines &amp; Tools</span>
+              <span class="text-sm font-medium text-textPrimary">Unity, C#, Figma, Illustrator, Photoshop, Blender, Substance Painter</span>
+            </div>
+            <div class="pt-2 space-y-2.5">
+              <a href="./Danylo_Doikov_CV.pdf" download="Danylo_Doikov_CV.pdf" data-cv-download class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-emeraldPrimary text-textPrimary font-medium text-xs hover:bg-emeraldLight hover:text-obsidian transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Download CV (PDF)</span>
+              </a>
+              <a href="#contact" data-route="contact" class="block w-full text-center px-4 py-2.5 rounded-xl bg-obsidian border border-borderSubtle text-textSecondary hover:text-textPrimary font-mono text-xs transition-colors">
+                Reach Out
+              </a>
+            </div>
+          </aside>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
-              <span class="font-mono text-xs text-emeraldLight block mb-2">01</span>
-              <h3 class="text-base font-semibold text-textPrimary mb-2">Clarity Over Clutter</h3>
-              <p class="text-sm text-textSecondary leading-relaxed">
-                Every HUD element, icon, and spatial cue should earn its place on screen. If the world itself can communicate state, the interface stays out of the way.
-              </p>
+          <!-- How I Approach Design -->
+          <div class="lg:col-span-2">
+            <span class="font-mono text-xs text-emeraldLight block mb-1.5">Core principles</span>
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary mb-6">How I approach design</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-5">
+              <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+                <span class="font-mono text-xs text-emeraldLight block mb-2">01</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Clarity Over Clutter</h3>
+                <p class="text-sm text-textSecondary leading-relaxed">
+                  Every HUD element, icon, and spatial cue should earn its place on screen. If the world itself can communicate state, the interface stays out of the way.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+                <span class="font-mono text-xs text-emeraldLight block mb-2">02</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Playtest Early, Iterate Fast</h3>
+                <p class="text-sm text-textSecondary leading-relaxed">
+                  Paper rulesets and greybox builds reveal pacing flaws long before final art arrives. Observing real players informs every tuning pass.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
+                <span class="font-mono text-xs text-emeraldLight block mb-2">03</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Tactile Feedback Loops</h3>
+                <p class="text-sm text-textSecondary leading-relaxed">
+                  Input responsiveness, anticipation frames, sound cues, and crisp UI transitions work together to make simple mechanics feel deeply satisfying.
+                </p>
+              </div>
             </div>
-            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
-              <span class="font-mono text-xs text-emeraldLight block mb-2">02</span>
-              <h3 class="text-base font-semibold text-textPrimary mb-2">Playtest Early, Iterate Fast</h3>
-              <p class="text-sm text-textSecondary leading-relaxed">
-                Paper rulesets and greybox builds reveal pacing flaws long before final art arrives. Observing real players informs every tuning pass.
-              </p>
+          </div>
+        </div>
+
+        <!-- Beyond Game Dev: Interests & Inspirations -->
+        <div class="border-t border-borderSubtle pt-14">
+          <span class="font-mono text-xs text-emeraldLight block mb-1.5">Beyond Game Dev</span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary mb-3">Interests, hobbies &amp; inspirations</h2>
+          <p class="text-sm sm:text-base text-textSecondary max-w-2xl mb-8">
+            What shapes my curiosity, creative instincts, and perspective on worldbuilding outside the editor.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <!-- Card 1: Worlds & Games -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-sage block mb-2">Worlds &amp; Atmosphere</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Exploration over linear paths</h3>
+                <p class="text-sm text-textSecondary leading-relaxed mb-4">
+                  I am drawn to atmospheric worlds that reward curiosity—roguelikes, Metroidvanias, and especially open-world games where I would rather wander off the beaten path than rush the main story. Post-apocalyptic narratives like the Ukrainian-made <span class="text-textPrimary">Metro</span> series and <span class="text-textPrimary">The Last of Us</span> hold a special place in my heart.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-emeraldLight">Subnautica</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-emeraldLight">Metro Series</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-emeraldLight">Hollow Knight</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-emeraldLight">The Binding of Isaac</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-emeraldLight">The Last of Us</span>
+              </div>
             </div>
-            <div class="rounded-2xl bg-surface border border-borderSubtle p-6">
-              <span class="font-mono text-xs text-emeraldLight block mb-2">03</span>
-              <h3 class="text-base font-semibold text-textPrimary mb-2">Tactile Feedback Loops</h3>
-              <p class="text-sm text-textSecondary leading-relaxed">
-                Input responsiveness, anticipation frames, sound cues, and crisp UI transitions work together to make simple mechanics feel deeply satisfying.
-              </p>
+
+            <!-- Card 2: Puzzle Ambition -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-sage block mb-2">Design Ambition</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Chasing Portal 2’s puzzle craft</h3>
+                <p class="text-sm text-textSecondary leading-relaxed mb-4">
+                  I enjoy every facet of game design—from systems and level layout to UI/UX—but <span class="text-textPrimary">Portal 2</span> remains the gold standard for puzzle design in my eyes. Studying how it teaches complex spatial rules without hand-holding fuels my ambition to one day craft a puzzle experience that rivals or surpasses it.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">Portal 2</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">Spatial Puzzles</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">Full-Spectrum Design</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Offline Life -->
+            <div class="rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-sage block mb-2">Offline Life</span>
+                <h3 class="text-base font-semibold text-textPrimary mb-2">Mountains, gym &amp; sculpting roots</h3>
+                <p class="text-sm text-textSecondary leading-relaxed mb-4">
+                  Creativity has been with me since childhood—I spent hours sculpting figures out of plasticine and even dreamed of becoming a sculptor before channeling that love of form into 3D art and games. Outside of work, I have trained in the gym for over 5 years, and while I used to be inseparable from the sea as a kid, today I find my peace in the mountains.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">5+ Yrs Gym Training</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">Mountains</span>
+                <span class="px-2 py-0.5 rounded bg-obsidian border border-borderSubtle font-mono text-[11px] text-sage">Sculpting &amp; Form</span>
+              </div>
             </div>
           </div>
         </div>
@@ -476,7 +553,7 @@
               Interactive systems &amp; playable prototypes
             </h1>
             <p class="text-sm sm:text-base text-textSecondary max-w-2xl">
-              Selected game design, UI/UX architecture, and level prototyping work built in Unity 6 and C#. Click any card to inspect design goals and mechanics.
+              Selected game design, UI/UX architecture, and level prototyping work built in Unity and C#. Click any card to inspect design goals and mechanics.
             </p>
           </div>
 
@@ -724,11 +801,9 @@
               Translating design specs into clean, modular scripts and interactive UI bindings directly inside the engine.
             </p>
             <div class="flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Unity 6</span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Unity</span>
               <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">C# Gameplay Programming</span>
               <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Unity UI Toolkit (UXML/USS)</span>
-              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">ScriptableObjects</span>
-              <span class="px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle font-mono text-xs text-textPrimary">Git &amp; Version Control</span>
             </div>
           </div>
 
@@ -787,7 +862,15 @@
             </div>
 
             <div class="rounded-2xl bg-surface border border-borderSubtle p-6 space-y-3">
-              <span class="font-mono text-xs text-sage block mb-2">Profiles &amp; Links</span>
+              <span class="font-mono text-xs text-sage block mb-2">Resume &amp; Profiles</span>
+
+              <a href="./Danylo_Doikov_CV.pdf" download="Danylo_Doikov_CV.pdf" data-cv-download class="flex items-center justify-between p-3 rounded-xl bg-emeraldPrimary/15 border border-emeraldPrimary/40 hover:bg-emeraldPrimary/25 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">Curriculum Vitae (CV)</span>
+                  <span class="font-mono text-xs text-sage">Danylo_Doikov_CV.pdf</span>
+                </div>
+                <span class="font-mono text-xs text-emeraldLight">Download</span>
+              </a>
 
               <a href="https://moarneal.itch.io/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
                 <div>
@@ -801,6 +884,14 @@
                 <div>
                   <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">Sketchfab</span>
                   <span class="font-mono text-xs text-textMuted">sketchfab.com/danylo.doikov</span>
+                </div>
+                <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">&nearr;</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/danylo-doikov-6204bb3b6/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-emeraldPrimary/40 transition-colors group">
+                <div>
+                  <span class="block text-sm font-medium text-textPrimary group-hover:text-emeraldLight transition-colors">LinkedIn</span>
+                  <span class="font-mono text-xs text-textMuted">linkedin.com/in/danylo-doikov-6204bb3b6</span>
                 </div>
                 <span class="font-mono text-xs text-sage group-hover:text-emeraldLight">&nearr;</span>
               </a>
@@ -910,7 +1001,7 @@
             'Created high-contrast diegetic jar-integrity indicators and brisk combo feedback.',
             'Tuned obstacle pacing and shortcut risk-reward routes for replayable score runs.'
           ],
-          tags: ['Unity 6', 'C#', 'Arcade Systems', 'Game Feel'],
+          tags: ['Unity', 'C#', 'Arcade Systems', 'Game Feel'],
           link: 'https://moarneal.itch.io/',
           linkText: 'Play on Itch.io',
           svg: `
@@ -1447,7 +1538,7 @@
         });
       });
 
-      // 6. Clipboard Copy & Contact Form
+      // 6. Clipboard Copy, CV Download Notification & Contact Form
       let toastTimeout;
       function showToast(message) {
         const toast = document.getElementById('toast');
@@ -1482,6 +1573,12 @@
 
       document.querySelectorAll('[data-copy-discord]').forEach(btn => {
         btn.addEventListener('click', () => copyTextFallback('@moarneal', 'Discord handle'));
+      });
+
+      document.querySelectorAll('[data-cv-download]').forEach(link => {
+        link.addEventListener('click', () => {
+          showToast('Downloading Danylo_Doikov_CV.pdf...');
+        });
       });
 
       const contactForm = document.getElementById('contact-form');
